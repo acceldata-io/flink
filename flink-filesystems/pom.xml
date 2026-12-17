@@ -35,9 +35,7 @@ under the License.
 
 	<properties>
 		<!-- Align with the ODP Hadoop version used by the rest of the build so FS plugins
-		     (azure, s3, gs, oss) track the ODP 3.3.6.x line instead of upstream Apache 3.3.4.
-		     Picks up any ODP backports (e.g. HADOOP-18873 ABFS DataBlock leak) carried in
-		     the 3.3.6.x patch stream. -->
+		     (azure, s3, gs, oss) track the ODP 3.3.6.x line instead of upstream Apache 3.3.4. -->
 		<fs.hadoopshaded.version>${flink.hadoop.version}</fs.hadoopshaded.version>
 	</properties>
 
