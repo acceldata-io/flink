@@ -71,10 +71,7 @@ under the License.
 		<dependency>
 			<groupId>org.apache.hadoop</groupId>
 			<artifactId>hadoop-azure</artifactId>
-			<!-- Use the ODP Hadoop version instead of fs.hadoopshaded.version (3.3.4) so
-			     hadoop-azure tracks the ODP line. S3/GS/OSS plugins stay on 3.3.4 since
-			     their code is bound to that API. -->
-			<version>${flink.hadoop.version}</version>
+			<version>${fs.hadoopshaded.version}</version>
 			<optional>${flink.markBundledAsOptional}</optional>
 			<exclusions>
 				<exclusion>
@@ -90,6 +87,18 @@ under the License.
 					<artifactId>slf4j-reload4j</artifactId>
 				</exclusion>
 			</exclusions>
+		</dependency>
+
+		<!-- Used unshaded by hadoop-azure and azure-storage; hadoop-azure 3.4 no longer pulls it in -->
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-core</artifactId>
+			<optional>${flink.markBundledAsOptional}</optional>
+		</dependency>
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-databind</artifactId>
+			<optional>${flink.markBundledAsOptional}</optional>
 		</dependency>
 
 		<!-- for Azure IT tests to check if HTTP endpoints are enabled / not -->
@@ -162,6 +171,7 @@ under the License.
 										<exclude>PropertyList-1.0.dtd</exclude>
 										<exclude>mozilla/**</exclude>
 										<exclude>META-INF/LICENSE.txt</exclude>
+										<exclude>META-INF/**/module-info.class</exclude>
 									</excludes>
 								</filter>
 							</filters>

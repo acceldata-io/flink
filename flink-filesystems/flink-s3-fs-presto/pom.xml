@@ -32,6 +32,9 @@ under the License.
 	<packaging>jar</packaging>
 
 	<properties>
+		<!-- hadoop-aws 3.4 requires AWS SDK v2; stay on Hadoop 3.3.4 until the S3 filesystems
+		     are migrated (upstream FLINK-30975 / FLINK-36694). -->
+		<fs.hadoopshaded.version>3.3.4</fs.hadoopshaded.version>
 		<presto.version>0.272</presto.version>
 		<surefire.module.config> <!--
 			S5CmdOnPrestoS3FileSystemITCase uses ArraysAsListSerializer indirectly
