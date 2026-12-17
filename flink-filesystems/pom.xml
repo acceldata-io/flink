@@ -34,10 +34,7 @@ under the License.
 	<packaging>pom</packaging>
 
 	<properties>
-		<!-- Align with the ODP Hadoop version used by the rest of the build so FS plugins
-		     (azure, s3, gs, oss) pick up the ABFS DataBlock leak fix from HADOOP-18873
-		     and other ODP 3.4.3.x backports. -->
-		<fs.hadoopshaded.version>${flink.hadoop.version}</fs.hadoopshaded.version>
+		<fs.hadoopshaded.version>3.3.4</fs.hadoopshaded.version>
 	</properties>
 
 	<modules>
