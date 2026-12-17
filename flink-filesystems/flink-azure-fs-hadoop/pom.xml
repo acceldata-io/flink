@@ -71,10 +71,7 @@ under the License.
 		<dependency>
 			<groupId>org.apache.hadoop</groupId>
 			<artifactId>hadoop-azure</artifactId>
-			<!-- Use the ODP Hadoop version instead of fs.hadoopshaded.version (3.3.4) so
-			     hadoop-azure tracks the ODP line. S3/GS/OSS plugins stay on 3.3.4 since
-			     their code is bound to that API. -->
-			<version>${flink.hadoop.version}</version>
+			<version>${fs.hadoopshaded.version}</version>
 			<optional>${flink.markBundledAsOptional}</optional>
 			<exclusions>
 				<exclusion>
