@@ -34,7 +34,10 @@ under the License.
 	<packaging>pom</packaging>
 
 	<properties>
-		<fs.hadoopshaded.version>3.3.4</fs.hadoopshaded.version>
+		<!-- Azure/OSS/GCS filesystems and hadoop-fs-shaded track the ODP Hadoop line.
+		     S3 filesystems pin themselves back to 3.3.4 (hadoop-aws 3.4 requires AWS SDK v2,
+		     see upstream FLINK-30975 / FLINK-36694). -->
+		<fs.hadoopshaded.version>${flink.hadoop.version}</fs.hadoopshaded.version>
 	</properties>
 
 	<modules>
